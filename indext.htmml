@@ -1,0 +1,263 @@
+# Ej<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mundo Mágico del Reiki con Dragona</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #fd79a8;
+            --accent: #00cec9;
+            --background: #f1f2f6;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .intro-container {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .dragona-avatar {
+            font-size: 5rem;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .bubble {
+            background: #ffeaa7;
+            padding: 15px 20px;
+            border-radius: 15px;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 3px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 5px 10px rgba(108, 92, 231, 0.3);
+        }
+
+        .content-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        .level-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .level-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .level-title {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        ul {
+            list-style-type: '✨ ';
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .interactive-box {
+            background: #fab1a0;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .interactive-box:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ ¡El Despertar de tu Magia Interior! ✨</h1>
+        <p>Aprende Reiki de la mano de nuestra Dragona Protectora</p>
+    </header>
+
+    <div class="intro-container">
+        <div class="dragona-avatar">🐲</div>
+        <div class="bubble">
+            <strong>¡Hola, pequeño aventurero!</strong> Soy tu guía Dragona. Mi fuego no quema, ¡es puro amor y energía! Hoy te enseñaré cómo usar tus propias manitas para llenarte de luz, derretir los nuditos de la tristeza o el enfado, y recordar lo increíble que eres. ¡Haz clic en los botones de abajo para ver nuestros niveles de entrenamiento!
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showLevel('nivel1')">Nivel 1: El Despertar</button>
+        <button class="tab-btn" onclick="showLevel('nivel2')">Nivel 2: Superpoderes</button>
+        <button class="tab-btn" onclick="showLevel('nivel3')">Nivel 3: Gran Maestro</button>
+        <button class="tab-btn" onclick="showLevel('maestria')">Maestría: El Sol</button>
+    </div>
+
+    <div class="content-container">
+        <div id="nivel1" class="level-content active">
+            <h2 class="level-title">👋 Nivel 1: ¡Manitas de Luz! <span class="badge">Principiante</span></h2>
+            <p>En este primer viaje, despertamos el poder que ya vive en ti. Es como encender una linterna mágica dentro de tu pecho.</p>
+            <ul>
+                <li><strong>Autocuidado mágico:</strong> Aprenderás a poner tus manos en tu pancita o pecho cuando sientas miedo o un "nudito" de enfado. ¡Tu propia energía te dará un abrazo calientito!</li>
+                <li><strong>Adiós a las trampas de la mente:</strong> Sabrás que no necesitas complacer a todo el mundo para que te quieran. ¡Tú ya vales un universo entero!</li>
+                <li><strong>Conexión natural:</strong> Sentirás cómo la energía del cielo y de la tierra entra por tus pies y sale por tus manos.</li>
+            </ul>
+            <div class="interactive-box" onclick="alert('¡Fuuuush! Siente cómo tus manos se vuelven calientitas y llenas de amor. ¡Primer nivel desbloqueado!')">
+                🔥 ¡Toca aquí para encender tus manos de luz!
+            </div>
+        </div>
+
+        <div id="nivel2" class="level-content">
+            <h2 class="level-title">🚀 Nivel 2: Símbolos y Viajes en el Tiempo <span class="badge">Intermedio</span></h2>
+            <p>¡Tu energía se vuelve tres veces más fuerte! Aquí te daré tres llaves secretas (símbolos sagrados) que parecen dibujos mágicos.</p>
+            <ul>
+                <li><strong>Curación a distancia:</strong> ¿Tu abuelita vive lejos o un amigo está triste en su casa? Aprenderás a mandarle un avión invisible de amor y luz con tu mente.</li>
+                <li><strong>Sanando los recuerdos:</strong> Si ayer tuviste un día gris o un amigo te hizo sentir mal, usamos un símbolo para viajar al pasado en tu mente, abrazar ese momento y dejarlo brillar de nuevo.</li>
+                <li><strong>Escudo de Dragón:</strong> Aprenderás a no quedarte con los enfados o las tristezas de otras personas. Tu energía es tuya y la proteges con amor.</li>
+            </ul>
+            <div class="interactive-box" onclick="alert('¡Dibujando el símbolo en el aire! 🌟 ¡Has enviado un rayo de alegría a alguien que lo necesita!')">
+                ✨ ¡Toca aquí para enviar energía a distancia!
+            </div>
+        </div>
+
+        <div id="nivel3" class="level-content">
+            <h2 class="level-title">👑 Nivel 3: El Guardián de la Luz <span class="badge">Avanzado</span></h2>
+            <p>¡Te conviertes en un caballero o princesa de la paz interior! Tu conexión con tu esencia es tan fuerte que brillas como una estrella.</p>
+            <ul>
+                <li><strong>Limpieza profunda:</strong> Aprendemos a limpiar las emociones más escondidas, esas que nos hacen creer que necesitamos que otros nos salven. ¡Tú eres tu propio héroe!</li>
+                <li><strong>Meditación del Dragón:</strong> Sentarse en silencio a escuchar los latidos de tu corazón y descubrir los tesoros de sabiduría que guardas dentro.</li>
+                <li><strong>Símbolo Maestro:</strong> Una llave gigante que abre la puerta de la pura felicidad y la paz, pase lo que pase a tu alrededor.</li>
+            </ul>
+            <div class="interactive-box" onclick="alert('🧘 Respira profundo... Siente la paz de un verdadero Guardián de la Luz.')">
+                💎 ¡Toca aquí para meditar con la Dragona!
+            </div>
+        </div>
+
+        <div id="maestria" class="level-content">
+            <h2 class="level-title">☀️ La Maestría: Compartir el Fuego Sagrado <span class="badge">Profesor</span></h2>
+            <p>¡El examen final de la generosidad! Te conviertes en un maestro constructor de magos.</p>
+            <ul>
+                <li><strong>Enseñar a otros:</strong> Tu misión ahora es soplar un poquito de tu fuego de amor en los corazones de otros niños y adultos para que ellos también despierten sus manos mágicas.</li>
+                <li><strong>Amor sin condiciones:</strong> Guiar desde el respeto, ayudando a las personas a recuperarse y a recordar que no dependen de nadie para ser felices y libres.</li>
+            </ul>
+            <div class="interactive-box" onclick="alert('👑 ¡Felicidades, Maestro! Ahora tienes las alas listas para enseñar al mundo.')">
+                🌈 ¡Toca aquí para recibir tu diploma virtual de Dragón Maestro!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLevel(levelId) {
+            // Esconder todo el contenido
+            const contents = document.querySelectorAll('.level-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Desactivar todos los botones
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Mostrar el seleccionado
+            document.getElementById(levelId).classList.add('active');
+            
+            // Activar el botón correcto
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>emplo-de-web-ni-os
